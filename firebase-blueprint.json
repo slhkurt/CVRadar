@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated CVRadar user profile, links, skills, preferences, and AI chat quota state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Full display name" },
+        "email": { "type": "string", "description": "Contact email address" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "city": { "type": "string", "description": "City / location" },
+        "headline": { "type": "string", "description": "Professional title or role headline" },
+        "workPreference": {
+          "type": "string",
+          "enum": ["REMOTE", "HYBRID", "FULL_TIME", "PART_TIME", "ANY"]
+        },
+        "linkedinUrl": { "type": "string", "description": "LinkedIn profile URL" },
+        "portfolioUrl": { "type": "string", "description": "Portfolio or personal site URL" },
+        "githubUrl": { "type": "string", "description": "GitHub profile URL" },
+        "summaryNote": { "type": "string", "description": "Short personal bio or summary" },
+        "skills": { "type": "array", "description": "Bounded list of core skills and tools" },
+        "asciiModeEnabled": { "type": "boolean", "description": "Optional plain ASCII conversion toggle (default false)" },
+        "freeAiMessagesUsed": { "type": "integer", "description": "Count of free trial AI advisor messages used" },
+        "chatUnlockExpiresAtEpochMs": { "type": "integer", "description": "Epoch ms when 30-min rewarded chat unlock expires" },
+        "adProgressCount": { "type": "integer", "description": "Rewarded ad progress toward 2-ad chat unlock (0..2)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "fullName", "email", "phone", "city", "headline", "workPreference",
+        "linkedinUrl", "portfolioUrl", "githubUrl", "summaryNote", "skills",
+        "asciiModeEnabled", "freeAiMessagesUsed", "chatUnlockExpiresAtEpochMs",
+        "adProgressCount", "createdAt", "updatedAt"
+      ]
+    },
+    "ExperienceItem": {
+      "title": "ExperienceItem",
+      "description": "Work experience record in the user's persistent experience pool.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "company": { "type": "string" },
+        "dateRange": { "type": "string" },
+        "location": { "type": "string" },
+        "responsibilities": { "type": "string" },
+        "tools": { "type": "array" },
+        "metrics": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roleTitle", "company", "dateRange", "location", "responsibilities", "tools", "metrics", "createdAt", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Project record in the user's persistent experience pool.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "dateRange": { "type": "string" },
+        "description": { "type": "string" },
+        "technologies": { "type": "array" },
+        "impact": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "role", "dateRange", "description", "technologies", "impact", "linkUrl", "createdAt", "updatedAt"]
+    },
+    "EducationItem": {
+      "title": "EducationItem",
+      "description": "Education or certification record in the user's persistent experience pool.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "institution": { "type": "string" },
+        "degreeOrCertificate": { "type": "string" },
+        "fieldOfStudy": { "type": "string" },
+        "dateRange": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["EDUCATION", "CERTIFICATE"] },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "institution", "degreeOrCertificate", "fieldOfStudy", "dateRange", "itemType", "details", "createdAt", "updatedAt"]
+    },
+    "CvVersionSummary": {
+      "title": "CvVersionSummary",
+      "description": "Generated ATS CV version with 0-100 breakdown, keywords, cover message, and interview tips.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "targetLevel": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "languageLabel": { "type": "string" },
+        "focusMode": { "type": "string", "enum": ["BALANCED", "TECHNICAL", "IMPACT", "LEADERSHIP"] },
+        "atsScore": { "type": "integer" },
+        "keywordScore": { "type": "integer" },
+        "structureScore": { "type": "integer" },
+        "roleClarityScore": { "type": "integer" },
+        "completenessScore": { "type": "integer" },
+        "cvText": { "type": "string" },
+        "coverMessage": { "type": "string" },
+        "matchedKeywords": { "type": "array" },
+        "missingKeywords": { "type": "array" },
+        "improvementTips": { "type": "array" },
+        "interviewTipsJson": { "type": "string" },
+        "jobPostingSnippet": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "targetRole", "targetLevel", "languageCode", "languageLabel", "focusMode",
+        "atsScore", "keywordScore", "structureScore", "roleClarityScore", "completenessScore",
+        "cvText", "coverMessage", "matchedKeywords", "missingKeywords", "improvementTips",
+        "interviewTipsJson", "jobPostingSnippet", "createdAt", "updatedAt"
+      ]
+    },
+    "CareerNote": {
+      "title": "CareerNote",
+      "description": "Personal career or application note used as context by AI Career Advisor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["APPLICATION", "LEARNING", "GOAL", "GENERAL"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "AI Career Advisor conversation message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "text", "createdAt"]
+    },
+    "JobRecommendation": {
+      "title": "JobRecommendation",
+      "description": "Personalized job match suggestion cached for the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "companyOrSource": { "type": "string" },
+        "workMode": { "type": "string" },
+        "location": { "type": "string" },
+        "matchScore": { "type": "integer" },
+        "matchReason": { "type": "string" },
+        "missingKeywordHint": { "type": "string" },
+        "applyOrSearchUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "companyOrSource", "workMode", "location", "matchScore", "matchReason", "missingKeywordHint", "applyOrSearchUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's CVRadar profile and AI quota state."
+    },
+    "/users/{userId}/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/ExperienceItem" },
+      "description": "User's persistent work experiences."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "User's persistent projects."
+    },
+    "/users/{userId}/educations/{educationId}": {
+      "schema": { "$ref": "#/entities/EducationItem" },
+      "description": "User's education and certification items."
+    },
+    "/users/{userId}/cvVersions/{versionId}": {
+      "schema": { "$ref": "#/entities/CvVersionSummary" },
+      "description": "User's generated ATS CV versions."
+    },
+    "/users/{userId}/careerNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/CareerNote" },
+      "description": "User's personal career notes."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's AI Career Advisor chat messages."
+    },
+    "/users/{userId}/recommendedJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobRecommendation" },
+      "description": "Cached job match recommendations for the user."
+    }
+  }
+}

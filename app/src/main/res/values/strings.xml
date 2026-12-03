@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">CVRadar</string>
+
+    <!--
+        REPLACE_WITH_YOUR_ID: CVRadar AdMob Kimlikleri (Yayın öncesi kendi AdMob Uygulama & Ödüllü Reklam ID'lerinizle güncelleyin)
+        Google Resmi Test Uygulama ID: ca-app-pub-3940256099942544~3347511713
+        Google Resmi Test Ödüllü Reklam ID: ca-app-pub-3940256099942544/5224354917
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_rewarded_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+</resources>

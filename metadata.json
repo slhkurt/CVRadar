@@ -1,0 +1,6 @@
+{
+  "name": "CVRadar",
+  "description": "Ferah ve modern tasarımlı ATS uyumlu CV üretici, 0-100 ATS puanlayıcı, iş eşleştirme ve yapay zeka kariyer danışmanı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
