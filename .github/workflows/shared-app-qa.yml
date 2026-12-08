@@ -24,6 +24,7 @@ permissions:
   contents: read
 
 jobs:
+  # Build, emulator matrix and reporting are maintained centrally in the shared workflow.
   android-qa:
     uses: slhkurt/NIYET_V1/.github/workflows/app-qa-reusable-v2.yml@main
     with:
