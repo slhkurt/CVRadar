@@ -17,8 +17,6 @@ on:
       - "*.gradle.kts"
       - "gradle.properties"
   workflow_dispatch:
-  schedule:
-    - cron: "50 3 * * 1-5"
 
 permissions:
   contents: read
