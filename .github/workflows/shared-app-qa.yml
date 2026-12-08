@@ -1,0 +1,39 @@
+name: CV Radar — Shared App QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/shared-app-qa.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+  workflow_dispatch:
+  schedule:
+    - cron: "50 3 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  android-qa:
+    uses: slhkurt/NIYET_V1/.github/workflows/app-qa-reusable-v2.yml@main
+    with:
+      repository_full_name: slhkurt/CVRadar
+      repository_ref: ${{ github.sha }}
+      app_slug: cvradar
+      app_path: .
+      package_id: com.aistudio.cvradar.k7m9xp
+      build_system: gradle
+      gradle_version: "9.3.1"
+      suite_key: android-smoke
+    secrets:
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
