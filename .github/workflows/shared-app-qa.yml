@@ -32,6 +32,8 @@ jobs:
       app_path: .
       package_id: com.aistudio.cvradar.k7m9xp
       build_system: gradle
+      gradle_module_path: app
+      qa_default_web_client_id_fallback: true
       gradle_version: "9.3.1"
       suite_key: android-smoke
     secrets:
