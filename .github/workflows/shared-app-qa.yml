@@ -43,3 +43,4 @@ jobs:
       suite_key: android-smoke
     secrets:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      QA_CVRADAR_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.QA_CVRADAR_GOOGLE_SERVICES_JSON_BASE64 }}
