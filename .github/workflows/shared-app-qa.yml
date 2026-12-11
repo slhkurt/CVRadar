@@ -21,6 +21,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: cvradar-app-qa-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   # Build, emulator matrix and reporting are maintained centrally in the shared workflow.
   android-qa:
